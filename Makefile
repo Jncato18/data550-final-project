@@ -10,10 +10,25 @@ output/table1.rds: output/analysis_data.rds code/02_create_table.R
 output/figure1.rds: output/analysis_data.rds code/03_create_figure.R
 	Rscript code/03_create_figure.R
 
-.PHONY: clean	
+# Remove generated files
+.PHONY: clean
 clean:
 	rm -f output/*.rds NHAMCS_Analysis.html
-	
+	rm -f report/NHAMCS_Analysis.html
+
+# Restore the R package environment
 .PHONY: install
 install:
 	Rscript -e "renv::restore(prompt = FALSE)"
+
+# Generate report using Docker (Mac/Linux)
+.PHONY: docker-report
+docker-report:
+	mkdir -p report
+	docker run --rm -v "$$(pwd)/report":/project/report jncato18/nhamcs-analysis:latest
+
+# Generate report using Docker (Windows Git Bash)
+.PHONY: docker-report-windows
+docker-report-windows:
+	mkdir -p report
+	docker run --rm -v /"$$(pwd)/report":/project/report jncato18/nhamcs-analysis:latest
