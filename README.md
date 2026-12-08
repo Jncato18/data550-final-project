@@ -41,8 +41,8 @@ emergency department wait times across acuity levels.
 - `Dockerfile` defines the containerized software environment required to
    reproduce the analysis using Docker.
 
-- `report/` is a directory created when generating the report using Docker and 
-   will contain the final HTML report. 
+- `report/` is created when generating the report using Docker and will contain 
+   the final HTML report. 
 
 ## Software 
 
@@ -77,7 +77,7 @@ the image build process.
 Users reproducing the report using Docker do not need to install R,
 Pandoc, or the required R packages on their local machine.
 
-## Reproducing the Report Locally
+## Option 1: Reproducing the Report Locally
 
 ### Setting up the R Environment
 
@@ -117,7 +117,7 @@ To remove the generated files and rebuild the project, run:
 make clean
 make
 ```
-## Reproducing the Report Using Docker
+## Option 2: Reproducing the Report Using Docker
 
 ### DockerHub Repository 
 
@@ -131,7 +131,7 @@ The image is available as:
 ```
 jncato18/nhamcs-analysis:latest
 ```
-### Building the Docker Image
+### Building the Docker Image  (Optional)
 
 To build the Docker image locally using the provided `Dockerfile`,
 run the following command from the root directory of the repository:
@@ -148,7 +148,7 @@ the image.
 
 Ensure that Docker is running before executing the following commands.
 
-After cloning the repository, open and terminal and navigate to the root
+After cloning the repository, open a terminal and navigate to the root
 directory of the repository. Run the appropriate Make command for your 
 operating system:
 
